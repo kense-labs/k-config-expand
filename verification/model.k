@@ -12,4 +12,9 @@ fn main() {
         if want { let dollar = str("$", vals[i]); let answers = ["", "fixed", vals[i], vals[j], dollar[..]]; ok = out.len == 3 && out[0].value[..] == answers[mode] && out[0].line == 9 && out[0].layer == layer; }
         law(k, want, rc == 0, ok && rows[0].value[..] == templates[mode]); k += 1;
     } } } }
+    let env = [config_expand::Entry { key: "a", value: "abc", .. }, config_expand::Entry { key: "b", value: "xyz", .. }];
+    var tout: u8[>..] = ""; var terr = config_expand::Problem { .. };
+    let trc = config_expand::expand_template("${a}-${b}-$$", env[..], tout, terr);
+    var esc: u8[>..] = ""; config_expand::escape_literal("x$y", esc);
+    law(k, true, trc == 0, tout[..] == "abc-xyz-$" && config_expand::has_references("${a}") && !config_expand::has_references("$$") && esc[..] == "x$$y");
 }

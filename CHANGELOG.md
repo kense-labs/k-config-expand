@@ -2,6 +2,14 @@
 
 All notable changes to `k-config-expand` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- `expand_template`, `has_references`, and `escape_literal` for single-template expansion, reference inspection, and literal `$` escaping.
+
+### Changed
+- Avoided full `Entry` struct copies in `check_rows` and `resolve` and added a fast path for values without `$`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

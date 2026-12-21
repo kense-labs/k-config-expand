@@ -3,7 +3,10 @@
 建议导入名为 `config_expand`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-expand_env(input, options) -> Result
+expand_env(rows, out, err) -> i64
+expand_template(tmpl, rows, out, err) -> i64
+has_references(src) -> bool
+escape_literal(src, out)
 expand_diagnostic(error) -> Diagnostic
 ```
 
